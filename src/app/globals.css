@@ -1,26 +1,46 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --background: #000000;
+  /* 1. Defina o valor da cor para o modo claro */
+ --color-primary: #000000; 
+ --color-primary-2: #0147FF;
+ --gradient-primary-2: linear-gradient(
+    90deg,
+    rgba(1, 71, 255, 1) 0%,
+    rgba(1, 71, 255, 0) 100%
+  );
+ --color-secondary: #1C1A1A; 
+ --color-texto: #FFFFFF;
+ --color-texto-2: #1C1A1A;
+ --color-texto-3: #838896;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    /* 2. Opcional: mude a cor para o modo escuro */
+    --primary: #000000; 
   }
+}
+
+@theme inline {
+  --font-inter: var(--font-inter);
+  --font-roboto: var(--font-roboto);
+
+  /* 3. Mapeie a variável para o Tailwind criar a classe 'cor-primary' */
+  --color-background: var(--background);
+  --color-primary: var(--color-primary);
+  --color-primary-2: var(--color-primary-2);
+  --background-image-g-primary-2: var(--gradient-primary-2);
+  --color-secondary: var(--color-secondary);
+  --color-texto: var(--color-texto);
+  --color-texto-2: var(--color-texto-2);
+  --color-texto-3: var(--color-texto-3);
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), var(--font-roboto), sans-serif;
 }
